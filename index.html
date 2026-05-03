@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ABBAS ELECTRICAL SERVICES — Saudi Arabia, Riyadh." />
+  <title>ABBAS ELECTRICAL SERVICES — Riyadh, Saudi Arabia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #030712;
+      --bg-elevated: rgba(15, 23, 42, 0.55);
+      --border-glass: rgba(148, 163, 184, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-violet: #a78bfa;
+      --accent-warm: #fbbf24;
+      --glow-cyan: rgba(34, 211, 238, 0.35);
+      --glow-violet: rgba(167, 139, 250, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @keyframes float-blob {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      33% {
+        transform: translate(4%, -3%) scale(1.05);
+      }
+      66% {
+        transform: translate(-3%, 4%) scale(0.95);
+      }
+    }
+
+    @keyframes mesh-shift {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Outfit", system-ui, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 100% 80% at 50% -30%, rgba(56, 189, 248, 0.15) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 100% 50%, rgba(167, 139, 250, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 45% at 0% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        var(--bg-void);
+      animation: mesh-shift 14s ease-in-out infinite;
+    }
+
+    .ambient__blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      animation: float-blob 18s ease-in-out infinite;
+    }
+
+    .ambient__blob--a {
+      width: min(52vw, 420px);
+      height: min(52vw, 420px);
+      top: -8%;
+      left: 15%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.45) 0%, transparent 70%);
+      animation-delay: -4s;
+    }
+
+    .ambient__blob--b {
+      width: min(48vw, 380px);
+      height: min(48vw, 380px);
+      bottom: -5%;
+      right: 5%;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.4) 0%, transparent 70%);
+      animation-delay: -9s;
+      animation-duration: 22s;
+    }
+
+    .ambient__blob--c {
+      width: min(36vw, 280px);
+      height: min(36vw, 280px);
+      top: 40%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.12) 0%, transparent 70%);
+      animation-duration: 16s;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 38rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero-card {
+      padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
+      border-radius: 1.5rem;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.2),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .reveal {
+      animation: reveal-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal--1 {
+      animation-delay: 0.08s;
+    }
+
+    .reveal--2 {
+      animation-delay: 0.22s;
+    }
+
+    .reveal--3 {
+      animation-delay: 0.36s;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5.5vw, 2.625rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 1rem;
+      background: linear-gradient(125deg, var(--text) 0%, #cbd5e1 45%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .location {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin: 0 0 2rem;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1.0625rem;
+      margin: 0 0 2rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9375rem 1.875rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--bg-void);
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #38bdf8 50%, var(--accent-violet) 125%);
+      background-size: 200% 200%;
+      border: none;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background-position 0.5s ease,
+        box-shadow 0.35s ease;
+      box-shadow:
+        0 4px 20px -4px var(--glow-cyan),
+        0 0 0 0 transparent;
+    }
+
+    .btn-contact:hover {
+      transform: translateY(-3px) scale(1.02);
+      background-position: 100% 50%;
+      box-shadow: 0 12px 32px -8px var(--glow-cyan), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-contact:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .btn-contact:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 4px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 2.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fade-in 1s ease 0.55s both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .ambient,
+      .ambient__blob {
+        animation: none !important;
+      }
+
+      .reveal,
+      .reveal--1,
+      .reveal--2,
+      .reveal--3,
+      footer {
+        animation: fade-in 0.3s ease both !important;
+        animation-delay: 0s !important;
+      }
+
+      .btn-contact {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__blob ambient__blob--a"></span>
+    <span class="ambient__blob ambient__blob--b"></span>
+    <span class="ambient__blob ambient__blob--c"></span>
+  </div>
+  <main>
+    <div class="hero-card">
+      <h1 class="reveal reveal--1">ABBAS ELECTRICAL SERVICES</h1>
+      <p class="location reveal reveal--2">Saudi Arabia · Riyadh</p>
+      <div class="actions reveal reveal--3">
+        <a
+          class="btn-contact"
+          href="https://wa.me/966591560944"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Contact us</a>
+      </div>
+    </div>
+  </main>
+  <footer>© ABBAS ELECTRICAL SERVICES · Riyadh, Saudi Arabia</footer>
+</body>
+</html>
